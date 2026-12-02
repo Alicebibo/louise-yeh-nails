@@ -233,6 +233,9 @@ h1 small{animation:sub-in 1s ease 1s both}
 }
 
 /* ===== RWD：平板 ===== */
+/* 電腦版：最新作品標題一行顯示，太長自動縮字 */
+@media (min-width:901px){.feat-text h2{white-space:nowrap}}
+
 @media (max-width:900px){
   .featured{grid-template-columns:1fr}
   .feat-img{padding:0;cursor:pointer}
@@ -658,7 +661,20 @@ function render(){
     </article>`).join('') : `<div class="empty">${C.empty}</div>`;
   bindLoupe();
   bindTilt();
+  fitFeatTitle();
 }
+
+// 電腦版標題不斷行：超出欄寬就逐步縮小字級
+function fitFeatTitle(){
+  const h = document.querySelector('.feat-text h2');
+  if (!h) return;
+  h.style.fontSize = '';
+  if (!matchMedia('(min-width:901px)').matches) return;
+  let f = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollWidth > h.clientWidth && f > 18){ f -= 1; h.style.fontSize = f + 'px'; }
+}
+addEventListener('resize', fitFeatTitle);
+document.fonts && document.fonts.ready.then(fitFeatTitle);
 
 // 飾品子分類按鈕：只顯示有作品的類別（只有一類時整排隱藏）
 function renderSubs(){
