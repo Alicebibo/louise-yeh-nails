@@ -426,7 +426,6 @@ h1 small{animation:sub-in 1s ease 1s both}
   <div id="panel" role="tabpanel">
     <div class="meta">
       <div><span class="mono">Works</span><span id="m-count"></span></div>
-      <div><span class="mono">Style</span><span id="m-style"></span></div>
     </div>
     <nav class="subs" id="subs" aria-label="飾品分類"></nav>
     <nav class="strip" id="strip"></nav>
@@ -620,7 +619,6 @@ function render(){
   $('#tabs').dataset.cat = cat;
   $('#panel').setAttribute('aria-labelledby', 'tab-' + cat);
   $('#m-count').textContent = list.length + ' ' + C.unit;
-  $('#m-style').textContent = [...new Set(list.map(w => w.style))].join('、');
   $('#more-title').textContent = (cat === 'accessories' && sub !== 'all') ? '更多' + SUBS[sub][0] : C.more;
 
   if (!latest) {
