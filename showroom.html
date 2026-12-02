@@ -78,7 +78,7 @@ body.wall-acc .filters{display:flex}
 .panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .panel li{font-size:13px;border:1px solid var(--line);background:var(--pearl);color:var(--rose-deep);padding:5px 12px;border-radius:999px}
 .panel .go{display:inline-block;margin-top:24px;font-size:14px;letter-spacing:.14em;color:#fff;background:var(--rose-deep);padding:11px 22px;border-radius:999px;text-decoration:none}
-.panel .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(254,253,251,.9);font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+.panel .x{position:sticky;top:12px;align-self:flex-end;flex:none;margin:12px 12px -56px 0;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(254,253,251,.95);box-shadow:0 6px 16px -8px rgba(70,62,54,.5);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;touch-action:manipulation}
 
 /* loader */
 .loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);z-index:20;transition:opacity .8s}
@@ -106,6 +106,7 @@ body.wall-acc .filters{display:flex}
   .filters button{padding:6px 11px;font-size:12px}
   .pager{width:44px;height:44px;font-size:22px}
   body.panel-open .pager{display:none}
+  body.panel-open .filters{display:none}
   .panel{top:auto;bottom:0;height:auto;max-height:82vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
   .panel .ph{padding:20px 20px 0;display:flex;justify-content:center}
   .panel .ph img{width:auto;max-width:100%;max-height:36vh}
@@ -890,7 +891,8 @@ canvas.addEventListener('pointermove', e => {
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; hideHint(); });
 canvas.addEventListener('pointerup', e => {
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
-  const f = pick(e); if (f) openWork(f);
+  const f = pick(e);
+  if (f) openWork(f); else if (document.body.classList.contains('panel-open')) closePanel();
 });
 
 const tmpV = new THREE.Vector3(), tmpN = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
