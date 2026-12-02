@@ -771,7 +771,7 @@ function renderWall(w, animate){
   w.lights.forEach(l => { l.intensity = 0; });
   items.forEach((work, i) => {
     const r = Math.floor(i / PER_ROW), k = i % PER_ROW, cnt = Math.min(PER_ROW, items.length - r * PER_ROW);
-    const z = (k - (cnt - 1) / 2) * STEP * -side;
+    const z = (k - (cnt - 1) / 2) * STEP * side;  // 最新的在左上，往右排
     const slot = new THREE.Group();
     slot.position.set(side * W / 2, ys[r], z); slot.rotation.y = -side * Math.PI / 2;
     const pivot = new THREE.Group(); slot.add(pivot);
