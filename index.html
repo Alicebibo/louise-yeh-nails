@@ -596,7 +596,11 @@ const ACCESSORIES = [
   { no: "28", type: "bracelet", file: "works/acc-28.jpg?v=20261207a", fit: "contain", title: "松石藍珍珠拼接手鍊", en: "Turquoise & Pearl Bracelet",
     media: "手作手鍊 · Beaded bracelet", style: "海島復古",
     desc: "一半是帶著天然裂紋的松石藍圓珠，間隔著金色小珠；另一半換成圓潤的白珍珠，再串上一顆奶白與一顆咖啡色的大珠，金色花托點綴兩端。藍、白、咖啡的配色像夏日海邊，帶點復古波希米亞的味道，搭配金色延長鍊方便調整長度。",
-    details: ["松石藍裂紋圓珠", "白珍珠", "奶白大珠", "咖啡色大珠", "金色花托", "可調延長鍊"] }
+    details: ["松石藍裂紋圓珠", "白珍珠", "奶白大珠", "咖啡色大珠", "金色花托", "可調延長鍊"] },
+  { no: "29", type: "charm", file: "works/acc-29.jpg?v=20261210a", fit: "contain", title: "復古珍珠別針包包吊飾", en: "Vintage Pin Bag Charm",
+    media: "手作吊飾 · Bag charm", style: "復古暖調",
+    desc: "鑰匙圈加上龍蝦扣，掛在包包或鑰匙上都可以。粗金鍊串著一顆香檳色大珍珠和一顆橘紅色切面大珠，旁邊垂著奶白大理石紋珠與一顆灰綠切面小珠；右側再別上一支金色別針，串起奶白、灰棕和黑白紋路的珠子。暖色調配上金色，帶點復古感，讓包包多一點自己的風格。",
+    details: ["金色鑰匙圈＋龍蝦扣", "粗金鍊", "香檳色大珍珠", "橘紅切面大珠", "大理石紋珠", "金色別針串珠"] }
 ];
 const CATS = {
   nails:       { list: NAILS,       unit: '件', more: '更多美甲片',   empty: '更多美甲片作品製作中，敬請期待 ✿' },
@@ -607,7 +611,7 @@ const $ = s => document.querySelector(s);
 let cat = location.hash.startsWith('#nails') ? 'nails' : 'accessories';
 let sorted = [], latest = null;
 // 飾品子分類：新增作品時在 ACCESSORIES 每筆填 type（necklace／earring／bracelet…），這裡加上對應名稱即可
-const SUBS = { necklace: ['項鍊', 'Necklaces'], earring: ['耳環', 'Earrings'], bracelet: ['手鍊', 'Bracelets'], ring: ['戒指', 'Rings'] };
+const SUBS = { necklace: ['項鍊', 'Necklaces'], earring: ['耳環', 'Earrings'], bracelet: ['手鍊', 'Bracelets'], ring: ['戒指', 'Rings'], charm: ['吊飾', 'Charms'] };
 const parseHash = () => { const [c, s] = location.hash.slice(1).split('/'); return { c: c === 'nails' ? 'nails' : 'accessories', s: (c === 'accessories' && SUBS[s]) ? s : 'all' }; };
 let sub = parseHash().s;
 $('#n-nails').textContent = NAILS.length;
